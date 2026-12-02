@@ -1,8 +1,12 @@
 # UniLib — университет кітапханасында кітап брондау жүйесі
 
-[UniLib.html](UniLib.html) — браузерде ашылатын дербес демо-нұсқа. Файлды жүктеп алып, браузерде ашыңыз.
-
 Курстық жоба. Django 5.2 LTS + MySQL 8 + Bootstrap 5.
+
+## Браузердегі демо
+
+[index.html](index.html) файлын жүктеп алып, браузерде ашыңыз. Демо деректерді браузерде сақтайды. «FastAPI» бөлімінде API сұраулары браузерде модельденеді.
+
+Серверді іске қосқан соң нақты сұрауларды [Swagger UI](http://127.0.0.1:8001/api/docs) арқылы жіберуге болады. [Swagger UI](screenshots/fastapi_swagger.png) және [сұрау нәтижесі](screenshots/fastapi_execute.png) скриншоттары репозиторийде берілген.
 
 ## Орнату
 ```bash
@@ -29,6 +33,38 @@ python manage.py runserver
 | Кітапханашы | librarian@unilib.kz | Libr2026! |
 | Студент | student@unilib.kz | Stud2026! |
 
+## REST API (FastAPI)
+`api/` пакеті — FastAPI негізіндегі REST API. Ол Django-мен бір дерекқорды, бір модельдерді және `library/services.py` бизнес-логикасын пайдаланады: брондау ережелері (3 белсенді брондау, 7 күндік алу терезесі, `SELECT … FOR UPDATE SKIP LOCKED`) веб-интерфейсте де, API-де де бірдей орындалады.
+
+```bash
+python manage.py runserver                    # веб-қосымша: http://127.0.0.1:8000
+uvicorn api.main:app --reload --port 8001     # API (екінші терминалда)
+```
+Swagger UI: http://127.0.0.1:8001/api/docs · ReDoc: http://127.0.0.1:8001/api/redoc
+
+Аутентификация — OAuth2 password flow және JWT (HS256, 60 минут). Swagger-де «Authorize» батырмасын басып, демо-аккаунт email-і мен құпиясөзін енгізіңіз.
+
+| Әдіс | Жол | Рөл | Сипаттамасы |
+|---|---|---|---|
+| POST | /api/auth/token | — | JWT токенін алу |
+| POST | /api/auth/register | — | Студентті тіркеу |
+| GET | /api/auth/me | кез келген | Ағымдағы пайдаланушы |
+| GET | /api/categories | — | Санаттар |
+| GET | /api/books | — | Іздеу, сүзу, сұрыптау, беттеу |
+| GET | /api/books/{id} | — | Кітап карточкасы мен даналары |
+| POST | /api/reservations | студент | Кітапты брондау |
+| GET | /api/reservations/my | кез келген | Менің брондауларым |
+| POST | /api/reservations/{id}/cancel | кез келген | Брондаудан бас тарту |
+| GET | /api/notifications | кез келген | Хабарламалар |
+| POST | /api/notifications/read-all | кез келген | Барлығын оқылды деп белгілеу |
+| GET | /api/librarian/reservations | кітапханашы | Брондаулар (мәртебе бойынша) |
+| POST | /api/librarian/reservations/{id}/confirm | кітапханашы | Растау |
+| POST | /api/librarian/reservations/{id}/reject | кітапханашы | Қабылдамау (себебімен) |
+| POST | /api/librarian/reservations/{id}/issue | кітапханашы | Кітапты беру |
+| GET | /api/librarian/borrowings | кітапханашы | Оқырмандағы кітаптар |
+| POST | /api/librarian/borrowings/{id}/return | кітапханашы | Кітапты қабылдау |
+| GET | /api/admin/stats | әкімші | Статистика |
+
 ## Жоспарланған тапсырмалар (cron)
 ```
 5 0 * * *  cd /srv/unilib && venv/bin/python manage.py expire_reservations
@@ -36,4 +72,4 @@ python manage.py runserver
 ```
 
 ## Тесттер
-`python manage.py test -v 2` — 21 тест, оның ішінде нақты MySQL-де қатар брондау тесті.
+`python manage.py test -v 2` — 32 тест: веб-қосымшаның 21 тесті (оның ішінде нақты MySQL-де қатар брондау тесті) және REST API-дің 11 тесті (`api/tests.py`).

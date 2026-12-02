@@ -102,6 +102,33 @@ footer.ul{border-top:1px solid #dfe4eb;margin-top:20px;padding:18px 10px 30px;co
 .form-label{font-size:15px;margin-bottom:6px}
 .err-input{border-color:#dc3545}
 @media(max-width:991.98px){.hero h1{font-size:28px}}
+/* ---- FastAPI батырмасы және Swagger UI ---- */
+.ul-nav .btn-api{display:inline-flex;align-items:center;gap:5px;background:#009688;color:#fff!important;font-weight:700;font-size:13px;padding:4px 10px;border-radius:4px;text-decoration:none;margin-left:6px}
+.ul-nav .btn-api:hover{background:#00a596}
+.sw{background:#fff;min-height:100vh;font-family:"Helvetica Neue",Arial,sans-serif;color:#3b4151}
+.sw .wrap{max-width:1000px;margin:0 auto;padding:30px 20px}
+.sw h2.ttl{font-size:30px;font-weight:700;color:#3b4151;display:flex;align-items:center;gap:6px;font-family:"Helvetica Neue",Arial,sans-serif}
+.sw .ver{background:#7d8492;color:#fff;font-size:11px;border-radius:57px;padding:2px 6px;font-family:monospace}
+.sw .oas{background:#89bf04;color:#fff;font-size:11px;border-radius:57px;padding:2px 6px;font-weight:700}
+.sw .scheme{box-shadow:0 1px 2px rgba(0,0,0,.15);padding:24px 16px;margin:24px -14px;display:flex;justify-content:flex-end;background:#fff}
+.sw .authbtn{border:2px solid #49cc90;color:#49cc90;background:transparent;font-weight:700;border-radius:4px;padding:5px 22px;font-size:13px}
+.sw .tag{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(59,65,81,.3);padding:10px 8px;margin:14px 0 6px;cursor:pointer}
+.sw .tag h4{font-size:20px;margin:0;color:#3b4151;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700}
+.sw .op{border:1px solid;border-radius:4px;margin:0 0 12px}
+.sw .op .sum{display:flex;align-items:center;padding:4px;cursor:pointer;gap:8px}
+.sw .op .m{min-width:62px;text-align:center;color:#fff;font-weight:700;font-size:13px;border-radius:3px;padding:5px 0}
+.sw .op .p{font-family:monospace;font-weight:700;font-size:15px;color:#3b4151}
+.sw .op .d{font-size:12.5px;color:#3b4151;flex:1}
+.sw .op .lock{opacity:.45}
+.sw .op .body{border-top:1px solid;padding:12px 14px;background:rgba(255,255,255,.4)}
+.sw .op-get{border-color:#61affe;background:rgba(97,175,254,.1)}.sw .op-get .m{background:#61affe}
+.sw .op-post{border-color:#49cc90;background:rgba(73,204,144,.1)}.sw .op-post .m{background:#49cc90}
+.sw textarea{font-family:monospace;font-size:12px;width:100%;min-height:150px;border:1px solid #d9d9d9;border-radius:4px;padding:8px}
+.sw .exec{background:#4990e2;color:#fff;border:0;width:100%;padding:8px;border-radius:4px;font-weight:700}
+.sw pre.json{background:#333;color:#fff;font-size:12px;padding:10px;border-radius:4px;max-height:420px;overflow:auto;font-weight:600}
+.sw pre.hdr{background:#333;color:#fff;font-size:12px;padding:10px 14px;border-radius:4px;white-space:pre-wrap;word-break:break-all}
+.sw .req{color:#f93e3e;font-size:10px}
+.js-s{color:#a2fca2}.js-n{color:#d36363}.js-b{color:#fca130}
 </style>
 </head>
 <body>
@@ -283,8 +310,8 @@ function renderNav(){
     if(u.role!=='student')l+=`<li class="nav-item"><a class="nav-link" href="#/librarian">Кітапханашы</a></li><li class="nav-item"><a class="nav-link" href="#/fund">Кітап қоры</a></li>`;
     if(u.role==='admin')l+=`<li class="nav-item"><a class="nav-link" href="#/users">Пайдаланушылар</a></li><li class="nav-item"><a class="nav-link" href="#/stats">Статистика</a></li>`;}
   L.innerHTML=l;
-  if(u){const n=unread(u);R.innerHTML=`<a class="who text-decoration-none" href="#/account"><svg width="14" height="15" viewBox="0 0 16 16" fill="none" stroke="#e8edf5" stroke-width="1.3"><path d="M8 1.5a4 4 0 0 0-4 4v3l-1.5 2.5h11L12 8.5v-3a4 4 0 0 0-4-4zM6.5 13a1.5 1.5 0 0 0 3 0"/></svg>${n?`<span class="bell-badge">${n}</span>`:' '}${esc(u.name.split(' ')[0])} <small>· ${roleName[u.role]}</small></a><a class="nav-link" href="#/logout">Шығу</a>`}
-  else R.innerHTML=`<a class="nav-link" href="#/login">Кіру</a><a class="btn-reg text-decoration-none" href="#/register">Тіркелу</a>`;
+  if(u){const n=unread(u);R.innerHTML=`<a class="who text-decoration-none" href="#/account"><svg width="14" height="15" viewBox="0 0 16 16" fill="none" stroke="#e8edf5" stroke-width="1.3"><path d="M8 1.5a4 4 0 0 0-4 4v3l-1.5 2.5h11L12 8.5v-3a4 4 0 0 0-4-4zM6.5 13a1.5 1.5 0 0 0 3 0"/></svg>${n?`<span class="bell-badge">${n}</span>`:' '}${esc(u.name.split(' ')[0])} <small>· ${roleName[u.role]}</small></a><a class="nav-link" href="#/logout">Шығу</a><a class="btn-api" href="#/api" title="UniLib REST API (FastAPI · Swagger UI)"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>FastAPI</a>`}
+  else R.innerHTML=`<a class="nav-link" href="#/login">Кіру</a><a class="btn-reg text-decoration-none" href="#/register">Тіркелу</a><a class="btn-api" href="#/api" title="UniLib REST API (FastAPI · Swagger UI)"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>FastAPI</a>`;
 }
 
 /* ================== Беттер ================== */
@@ -518,6 +545,168 @@ window.csv=()=>{const a=document.getElementById('r1').value,b=document.getElemen
   const txt='﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));l.download=`unilib_bookings_${a}_${b}.csv`;l.click()};
 
+/* ================== FastAPI (Swagger UI) ==================
+   Жобаның api/ пакетіндегі нақты FastAPI қосымшасының эндпоинттері,
+   схемалары және қате мәтіндері браузерде қайталанады. */
+let apiTok=null;try{apiTok=JSON.parse(sessionStorage.getItem('unilib-api-token')||'null')}catch(e){}
+const apiUser=()=>apiTok&&S.users.find(u=>u.id===apiTok.uid&&u.active);
+const LANG={'қазақша':'kk','орысша':'ru','ағылшынша':'en'};
+const catId=n=>CATS.indexOf(n)+1;
+const b64u=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+const bookOut=b=>({id:b.id,title:b.title,authors:b.authors,isbn:b.isbn||null,publisher:b.pub,year:b.year,pages:b.pages||null,language:LANG[b.lang]||'kk',category:b.cat,category_id:catId(b.cat),available:freeOf(b.id),total:copiesOf(b.id).length});
+const resOut=r=>{const u=S.users.find(x=>x.id===r.user),c=S.copies.find(x=>x.id===r.copy);return{id:r.id,book_id:r.book,book_title:book(r.book).title,reader:u.name,reader_email:u.email,inventory_number:c.inv,shelf:c.shelf,status:r.status,status_label:stLabel[r.status],pickup_date:r.pick,created_at:new Date(r.created).toISOString().replace('.000Z','Z'),reject_reason:r.status==='rejected'?r.note:''}};
+const loanOut=l=>({id:l.id,book_title:book(l.book).title,reader:S.users.find(u=>u.id===l.user).name,inventory_number:S.copies.find(c=>c.id===l.copy).inv,issued_at:l.issued+'T10:00:00Z',due_date:l.due,returned_at:l.returned?l.returned+'T10:00:00Z':null,is_overdue:!l.returned&&l.due<iso(new Date())});
+const ERR401=[401,{detail:'Not authenticated'}],ERR403=[403,{detail:'Бұл әрекетке құқығыңыз жоқ.'}];
+const guard=(...roles)=>{const u=apiUser();if(!u)return ERR401;if(roles.length){const ok=new Set(roles);if(ok.has('librarian'))ok.add('admin');if(!ok.has(u.role))return ERR403}return null};
+const toInt=v=>/^\d+$/.test(String(v??''))?+v:NaN;
+const v422=(loc,msg)=>[422,{detail:[{type:'value_error',loc,msg,input:null}]}];
+const OPS=[
+ {tag:'Аутентификация',m:'post',p:'/api/auth/token',d:'Жүйеге кіру (JWT токенін алу)',form:{username:'student@unilib.kz',password:''},
+  info:'OAuth2 password flow: `username` өрісіне email, `password` өрісіне құпиясөз жазылады.',
+  fn:(q,b)=>{const u=S.users.find(x=>x.email===String(b.username||'').trim().toLowerCase()&&x.pass===b.password&&x.active);
+   if(!u)return[401,{detail:'Email немесе құпиясөз қате.'}];
+   const now=Math.floor(Date.now()/1000),jwt=b64u({alg:'HS256',typ:'JWT'})+'.'+b64u({sub:String(u.id),role:u.role,iat:now,exp:now+3600})+'.'+Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[x%64]).join('').slice(0,43);
+   apiTok={uid:u.id,jwt};sessionStorage.setItem('unilib-api-token',JSON.stringify(apiTok));
+   return[200,{access_token:jwt,token_type:'bearer',expires_in:3600,role:u.role}]}},
+ {tag:'Аутентификация',m:'post',p:'/api/auth/register',d:'Студентті тіркеу',code:201,
+  body:{last_name:'Омаров',first_name:'Нұрсұлтан',email:'new.student@unilib.kz',student_id:'20239999',group_name:'ПМ-23',phone:'+77011234567',password:'Kitapxana2026'},
+  info:'Веб-нысандағы RegisterForm қайта қолданылады: құпиясөз саясатының 4 валидаторы және email, оқу билеті нөмірінің бірегейлігі API-де де тексеріледі.',
+  fn:(q,b)=>{const E=[],s=k=>String(b[k]??'').trim(),add=(k,m)=>E.push({loc:['body',k],msg:m,type:'value_error'});
+   if(!s('last_name'))add('last_name','Бұл өріс міндетті.');if(!s('first_name'))add('first_name','Бұл өріс міндетті.');
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s('email')))add('email','Дұрыс email енгізіңіз.');else if(S.users.some(u=>u.email===s('email').toLowerCase()))add('email','Бұл email бойынша пайдаланушы тіркелген.');
+   if(!/^\d{6,12}$/.test(s('student_id')))add('student_id','Нөмір 6–12 цифрдан тұруы тиіс');else if(S.users.some(u=>u.ticket===s('student_id')))add('student_id','Бұл оқу билетінің нөмірі тіркелген.');
+   if(!s('group_name'))add('group_name','Бұл өріс міндетті.');
+   if(s('phone')&&!/^\+7\d{10}$/.test(s('phone')))add('phone','Формат: +7XXXXXXXXXX');
+   const p=String(b.password||'');if(p.length<8)add('password','Құпиясөз тым қысқа: кемінде 8 таңба болуы тиіс.');
+   if(['12345678','123456789','password','qwerty123','11111111'].includes(p.toLowerCase()))add('password','Бұл құпиясөз тым көп тараған, оны оңай табуға болады.');
+   if(/^\d+$/.test(p))add('password','Құпиясөз тек цифрдан тұрмауы тиіс.');
+   if(E.length)return[422,{detail:E}];
+   const u={id:Math.max(...S.users.map(x=>x.id))+1,name:s('first_name')+' '+s('last_name'),email:s('email').toLowerCase(),role:'student',group:s('group_name'),ticket:s('student_id'),pass:p,active:true,phone:s('phone')};
+   S.users.push(u);save();return[201,{id:u.id,email:u.email,first_name:s('first_name'),last_name:s('last_name'),role:'student',group_name:u.group,student_id:u.ticket}]}},
+ {tag:'Аутентификация',m:'get',p:'/api/auth/me',d:'Ағымдағы пайдаланушы',lock:1,
+  fn:()=>{const g=guard();if(g)return g;const u=apiUser(),[f,...l]=u.name.split(' ');return[200,{id:u.id,email:u.email,first_name:f,last_name:l.join(' '),role:u.role,group_name:u.group==='—'?'':u.group,student_id:u.ticket||null}]}},
+ {tag:'Каталог',m:'get',p:'/api/categories',d:'Санаттар тізімі',
+  fn:()=>[200,[...CATS].sort((a,b)=>a.localeCompare(b,'kk')).map(n=>({id:catId(n),name:n,description:'',books:S.books.filter(b=>b.cat===n).length}))]},
+ {tag:'Каталог',m:'get',p:'/api/books',d:'Кітаптарды іздеу және сүзу',query:{q:'Атауы, авторы немесе ISBN',category_id:'',language:'kk | ru | en',available:'false',sort:'title | new | popular',page:'1',size:'8'},
+  info:'Веб-каталогтағы сүзгілермен бірдей логика (library/views.py → catalog).',
+  fn:q=>{let l=[...S.books];const s=(q.q||'').trim().toLowerCase();
+   if(s)l=l.filter(b=>b.title.toLowerCase().includes(s)||b.authors.toLowerCase().includes(s)||b.isbn===s);
+   if(q.category_id){const c=toInt(q.category_id);if(isNaN(c))return v422(['query','category_id'],'Input should be a valid integer, unable to parse string as an integer');l=l.filter(b=>catId(b.cat)===c)}
+   if(q.language){if(!['kk','ru','en'].includes(q.language))return v422(['query','language'],"Input should be 'kk', 'ru' or 'en'");l=l.filter(b=>LANG[b.lang]===q.language)}
+   if(q.available==='true')l=l.filter(b=>freeOf(b.id)>0);
+   const sort=q.sort||'title';if(!['title','new','popular'].includes(sort))return v422(['query','sort'],"Input should be 'title', 'new' or 'popular'");
+   l.sort(sort==='new'?(a,b)=>b.year-a.year||a.id-b.id:sort==='popular'?(a,b)=>copiesOf(b.id).length-copiesOf(a.id).length||a.id-b.id:(a,b)=>a.title.localeCompare(b.title)||a.id-b.id);
+   const page=Math.max(1,toInt(q.page||'1')||1),size=Math.min(50,Math.max(1,toInt(q.size||'8')||8));
+   return[200,{total:l.length,page,pages:Math.max(1,Math.ceil(l.length/size)),size,items:l.slice((page-1)*size,page*size).map(bookOut)}]}},
+ {tag:'Каталог',m:'get',p:'/api/books/{book_id}',d:'Кітап карточкасы мен даналары',def:{book_id:'9'},
+  fn:q=>{const b=book(toInt(q.book_id));if(!b)return[404,{detail:'Кітап табылмады.'}];return[200,Object.assign(bookOut(b),{description:b.desc,copies:copiesOf(b.id).map(c=>({id:c.id,inventory_number:c.inv,status:{shelf:'available',booked:'reserved',issued:'borrowed',repair:'repair',lost:'lost'}[c.status],status_label:copyLabel[c.status],shelf:c.shelf}))})]}},
+ {tag:'Брондау',m:'post',p:'/api/reservations',d:'Кітапты брондау',lock:1,code:201,body:()=>({book_id:2,pickup_date:addDays(iso(new Date()),1)}),
+  info:'services.create_reservation шақырылады: бос дана SELECT … FOR UPDATE SKIP LOCKED арқылы құлыпталады, 3 белсенді брондау шегі және 7 күндік алу терезесі тексеріледі.',
+  fn:(q,b)=>{const g=guard('student');if(g)return g;const u=apiUser(),bk=book(b.book_id);
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(b.pickup_date||'')))return v422(['body','pickup_date'],'Input should be a valid date in the format YYYY-MM-DD');
+   if(!bk)return[404,{detail:'Кітап табылмады.'}];
+   const today=iso(new Date()),last=addDays(today,7),pick=b.pickup_date;
+   if(pick<today)return[400,{detail:'Алу күні өткен уақытта болмауы тиіс.'}];
+   if(pick>last)return[400,{detail:`Алу күнін ең көбі 7 күн алдын таңдауға болады (${kz(last)} дейін).`}];
+   const act=S.bookings.filter(r=>r.user===u.id&&(r.status==='pending'||r.status==='confirmed'));
+   if(act.some(r=>r.book===bk.id))return[400,{detail:'Бұл кітапқа сізде белсенді брондау бар.'}];
+   if(act.length>=3)return[400,{detail:'Бір мезгілде 3 брондаудан артық болмайды.'}];
+   if(S.loans.some(l=>l.user===u.id&&l.book===bk.id&&!l.returned))return[400,{detail:'Бұл кітаптың данасы қазір сізде тұр.'}];
+   const c=copiesOf(bk.id).find(x=>x.status==='shelf');if(!c)return[400,{detail:'Қазір бұл кітаптың бос данасы жоқ.'}];
+   const id=S.nextId++;c.status='booked';const r={id,user:u.id,book:bk.id,copy:c.id,pick,status:'pending',created:new Date().toISOString(),note:''};S.bookings.push(r);
+   notify(u.id,`«${bk.title}» кітабына брондау жасалды (дана ${c.inv}). Кітапханашының растауын күтіңіз.`,'брондау жасалды');save();return[201,resOut(r)]}},
+ {tag:'Брондау',m:'get',p:'/api/reservations/my',d:'Менің брондауларым',lock:1,
+  fn:()=>{const g=guard();if(g)return g;return[200,S.bookings.filter(r=>r.user===apiUser().id).sort((a,b)=>b.created.localeCompare(a.created)||b.id-a.id).map(resOut)]}},
+ {tag:'Брондау',m:'post',p:'/api/reservations/{pk}/cancel',d:'Брондаудан бас тарту',lock:1,def:{pk:''},
+  fn:q=>{const g=guard();if(g)return g;const r=S.bookings.find(x=>x.id===toInt(q.pk));
+   if(!r||r.user!==apiUser().id)return[400,{detail:'Брондау табылмады.'}];if(r.status!=='pending'&&r.status!=='confirmed')return[400,{detail:'Тек белсенді брондаудан бас тартуға болады.'}];
+   r.status='cancelled';S.copies.find(c=>c.id===r.copy).status='shelf';notify(r.user,`«${book(r.book).title}» брондауынан бас тарттыңыз.`,'брондаудан бас тартылды');save();return[200,resOut(r)]}},
+ {tag:'Хабарламалар',m:'get',p:'/api/notifications',d:'Хабарламалар',lock:1,query:{unread:'false'},
+  fn:q=>{const g=guard();if(g)return g;let l=S.notes.filter(n=>n.user===apiUser().id);if(q.unread==='true')l=l.filter(n=>!n.read);
+   return[200,l.sort((a,b)=>b.at.localeCompare(a.at)).slice(0,100).map(n=>({id:n.id,kind:n.type,message:n.text,is_read:n.read,created_at:new Date(n.at).toISOString()}))]}},
+ {tag:'Хабарламалар',m:'post',p:'/api/notifications/read-all',d:'Барлығын оқылды деп белгілеу',lock:1,
+  fn:()=>{const g=guard();if(g)return g;let n=0;S.notes.forEach(x=>{if(x.user===apiUser().id&&!x.read){x.read=true;n++}});save();return[200,{detail:`${n} хабарлама оқылды деп белгіленді.`}]}},
+ {tag:'Кітапханашы',m:'get',p:'/api/librarian/reservations',d:'Брондаулар тізімі',lock:1,query:{status:'pending'},
+  fn:q=>{const g=guard('librarian');if(g)return g;const st=q.status||'';if(st&&!stLabel[st])return v422(['query','status'],"Input should be 'pending', 'confirmed', 'issued', 'rejected', 'cancelled' or 'expired'");
+   return[200,S.bookings.filter(r=>!st||r.status===st).sort((a,b)=>a.pick.localeCompare(b.pick)||a.id-b.id).slice(0,200).map(resOut)]}},
+ {tag:'Кітапханашы',m:'post',p:'/api/librarian/reservations/{pk}/confirm',d:'Брондауды растау',lock:1,def:{pk:'593'},
+  fn:q=>{const g=guard('librarian');if(g)return g;const r=S.bookings.find(x=>x.id===toInt(q.pk));if(!r)return[404,{detail:'Жазба табылмады.'}];
+   if(r.status!=='pending')return[400,{detail:'Тек қарауда тұрған брондауды растауға болады.'}];const c=S.copies.find(x=>x.id===r.copy);r.status='confirmed';
+   notify(r.user,`«${book(r.book).title}» брондауы расталды. Кітапты ${kz(r.pick)} күні абонементтен алыңыз (дана ${c.inv}, сөре ${c.shelf}).`,'брондау расталды');save();return[200,resOut(r)]}},
+ {tag:'Кітапханашы',m:'post',p:'/api/librarian/reservations/{pk}/reject',d:'Брондауды қабылдамау',lock:1,def:{pk:'594'},body:{reason:'Дана жөндеуге жіберілді'},
+  fn:(q,b)=>{const g=guard('librarian');if(g)return g;const reason=String(b.reason||'').trim();if(reason.length<5)return[422,{detail:[{type:'string_too_short',loc:['body','reason'],msg:'String should have at least 5 characters',input:b.reason??null}]}];
+   const r=S.bookings.find(x=>x.id===toInt(q.pk));if(!r)return[404,{detail:'Жазба табылмады.'}];if(r.status!=='pending')return[400,{detail:'Тек қарауда тұрған брондауды қабылдамауға болады.'}];
+   r.status='rejected';r.note=reason;S.copies.find(x=>x.id===r.copy).status='shelf';notify(r.user,`«${book(r.book).title}» брондауы қабылданбады: ${reason}`,'брондау қабылданбады');save();return[200,resOut(r)]}},
+ {tag:'Кітапханашы',m:'post',p:'/api/librarian/reservations/{pk}/issue',d:'Кітапты оқырманға беру',lock:1,code:201,def:{pk:'596'},
+  fn:q=>{const g=guard('librarian');if(g)return g;const r=S.bookings.find(x=>x.id===toInt(q.pk));if(!r)return[404,{detail:'Жазба табылмады.'}];
+   if(r.status!=='confirmed')return[400,{detail:'Кітапты тек расталған брондау бойынша беруге болады.'}];
+   const c=S.copies.find(x=>x.id===r.copy),t=iso(new Date()),due=addDays(t,14);r.status='issued';c.status='issued';
+   const l={id:S.loans.length+1,user:r.user,book:r.book,copy:c.id,issued:t,due,returned:null,booking:r.id};S.loans.push(l);
+   notify(r.user,`«${book(r.book).title}» берілді. Қайтару мерзімі: ${kz(due)}.`,'кітап берілді');save();return[201,loanOut(l)]}},
+ {tag:'Кітапханашы',m:'get',p:'/api/librarian/borrowings',d:'Оқырмандағы кітаптар',lock:1,query:{overdue:'false'},
+  fn:q=>{const g=guard('librarian');if(g)return g;const t=iso(new Date());return[200,S.loans.filter(l=>!l.returned&&(q.overdue!=='true'||l.due<t)).sort((a,b)=>a.due.localeCompare(b.due)).map(loanOut)]}},
+ {tag:'Кітапханашы',m:'post',p:'/api/librarian/borrowings/{pk}/return',d:'Кітапты қайтарып алу',lock:1,def:{pk:'1'},
+  fn:q=>{const g=guard('librarian');if(g)return g;const l=S.loans.find(x=>x.id===toInt(q.pk));if(!l)return[404,{detail:'Жазба табылмады.'}];if(l.returned)return[400,{detail:'Бұл кітап бұрын қайтарылған.'}];
+   l.returned=iso(new Date());S.copies.find(c=>c.id===l.copy).status='shelf';notify(l.user,`«${book(l.book).title}» қайтарылды. Рақмет!`,'кітап қайтарылды');save();return[200,loanOut(l)]}},
+ {tag:'Әкімші',m:'get',p:'/api/admin/stats',d:'Кітапхана статистикасы',lock:1,info:'Веб-интерфейстегі «Статистика» бетінің көрсеткіштері (library/views.py → stats).',
+  fn:()=>{const g=guard('admin');if(g)return g;const by={};S.bookings.forEach(r=>by[r.status]=(by[r.status]||0)+1);
+   const dec=['issued','expired','cancelled','rejected'].reduce((s,k)=>s+(by[k]||0),0),tot=S.copies.filter(c=>c.status!=='lost').length,use=S.copies.filter(c=>c.status==='booked'||c.status==='issued').length;
+   const cnt={};S.bookings.forEach(r=>cnt[r.book]=(cnt[r.book]||0)+1);
+   const top=Object.entries(cnt).map(([id,n])=>({id:+id,title:book(+id).title,reservations:n})).sort((a,b)=>b.reservations-a.reservations||a.title.localeCompare(b.title)).slice(0,5);
+   return[200,{reservations:S.bookings.length,active:(by.pending||0)+(by.confirmed||0),conversion:dec?Math.round(1000*(by.issued||0)/dec)/10:0,utilization:tot?Math.round(1000*use/tot)/10:0,
+    overdue:S.loans.filter(l=>!l.returned&&l.due<iso(new Date())).length,users:S.users.filter(u=>u.active).length,
+    by_status:Object.fromEntries(['pending','confirmed','rejected','cancelled','issued','expired'].map(k=>[k,by[k]||0])),top_books:top}]}},
+ {tag:'Қызмет',m:'get',p:'/api/health',d:'Сервис күйін тексеру',fn:()=>[200,{status:'ok'}]},
+];
+const hl=j=>esc(JSON.stringify(j,null,2)).replace(/(&quot;(?:[^&]|&(?!quot;))*?&quot;)(\s*:)?|\b(-?\d+(?:\.\d+)?)\b|\b(true|false|null)\b/g,(m,s,colon,n,b)=>s?(colon?s+colon:`<span class="js-s">${s}</span>`):n?`<span class="js-n">${n}</span>`:`<span class="js-b">${b}</span>`);
+const lockSvg=open=>`<svg class="lock" width="15" height="17" viewBox="0 0 16 18" fill="#333"><path d="${open?'M12 7V5a4 4 0 0 0-8 0':'M12 7V5a4 4 0 0 0-8 0v2'}" stroke="#333" stroke-width="1.8" fill="none"/><rect x="2" y="7" width="12" height="10" rx="1.5"/></svg>`;
+const chev='<svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 7l5 5 5-5" stroke="#333" stroke-width="2" fill="none"/></svg>';
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+P.api=()=>{
+  const tags=[...new Set(OPS.map(o=>o.tag))];
+  return `<div class="sw"><div class="wrap"><h2 class="ttl">UniLib API <span class="ver">1.0.0</span><span class="oas">OAS 3.1</span></h2><p>Бұл бөлім API сұрауларын браузерде модельдейді. Жергілікті FastAPI серверін іске қосқан соң <a href="http://127.0.0.1:8001/api/docs">Swagger UI</a> арқылы нақты сұрауларды жіберуге болады.</p><a href="#" onclick="showSpec();return false" style="font-size:12px">/api/openapi.json</a>
+  <p class="mt-3" style="font-size:13px">Университет кітапханасында кітап брондау жүйесінің REST API-і. Django веб-қосымшасымен бір дерекқорды және бір бизнес-логиканы пайдаланады.</p>
+  <p style="font-size:13px"><b>Кіру:</b> «Authorize» батырмасын басып, демо-аккаунттың email-і мен құпиясөзін енгізіңіз (мысалы, <code>student@unilib.kz</code> / <code>Stud2026!</code>). · <a href="#/" style="font-size:13px">← Сайтқа оралу</a></p>
+  <div class="scheme"><button class="authbtn" onclick="authModal()">${apiTok?'Logout':'Authorize'} ${lockSvg(!apiTok)}</button></div>
+  ${tags.map(t=>`<div class="tag" onclick="this.nextElementSibling.classList.toggle('d-none')"><h4>${t}</h4>${chev.replace('M5 7l5 5 5-5','M5 13l5-5 5 5')}</div><div>${OPS.map((o,i)=>o.tag!==t?'':`<div class="op op-${o.m}" id="op${i}"><div class="sum" onclick="toggleOp(${i})"><span class="m">${o.m.toUpperCase()}</span><span class="p">${o.p}</span><span class="d">${o.d}</span>${o.lock?lockSvg(!apiTok):''}${chev}</div></div>`).join('')}</div>`).join('')}
+  </div></div>
+  <div class="modal fade sw" id="authM" tabindex="-1" style="background:rgba(0,0,0,.5);min-height:0"><div class="modal-dialog" style="max-width:510px"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold">Available authorizations</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body px-4" style="font-size:12px" id="authBody"></div></div></div></div>`;
+};
+window.showSpec=()=>{const w=window.open('','_blank');w.document.write('<pre>'+esc(JSON.stringify({openapi:'3.1.0',info:{title:'UniLib API',version:'1.0.0'},paths:OPS.reduce((a,o)=>{(a[o.p]=a[o.p]||{})[o.m]={tags:[o.tag],summary:o.d,security:o.lock?[{OAuth2PasswordBearer:[]}]:[]};return a},{}),components:{securitySchemes:{OAuth2PasswordBearer:{type:'oauth2',flows:{password:{scopes:{},tokenUrl:'/api/auth/token'}}}}}},null,2))+'</pre>')};
+window.toggleOp=i=>{const el=document.getElementById('op'+i),bd=el.querySelector('.body');if(bd){bd.remove();return}
+  const o=OPS[i],path=(o.p.match(/\{(\w+)\}/g)||[]).map(x=>x.slice(1,-1)),qry=Object.keys(o.query||{});
+  const row=(p,where,val,ph)=>`<div class="d-flex align-items-center gap-3 mb-2" style="font-size:13px"><div style="width:150px"><b>${p}</b>${where==='path'?'<small class="req"> * required</small>':''}<div style="font-size:11px;color:#888">(${where})</div></div><input class="form-control form-control-sm" style="max-width:260px" id="pp${i}_${p}" placeholder="${esc(ph||p)}" value="${esc(val||'')}"></div>`;
+  const body=typeof o.body==='function'?o.body():o.body;
+  el.insertAdjacentHTML('beforeend',`<div class="body" style="border-color:inherit">${o.info?`<p style="font-size:13px">${md(o.info)}</p>`:''}
+  <h6 style="font-size:13px" class="fw-bold">Parameters</h6>${path.length||qry.length?path.map(p=>row(p,'path',(o.def||{})[p])).join('')+qry.map(p=>row(p,'query',['status','overdue','unread','page','size'].includes(p)?o.query[p]:'',o.query[p])).join(''):'<div style="font-size:13px" class="mb-2">No parameters</div>'}
+  ${o.form?`<div class="d-flex justify-content-between align-items-center mt-2"><b style="font-size:13px">Request body <small class="req">required</small></b><select class="form-select form-select-sm" style="width:260px"><option>application/x-www-form-urlencoded</option></select></div>
+   ${['grant_type','username','password','scope','client_id','client_secret'].map(k=>`<div class="d-flex align-items-center gap-3 mt-2" style="font-size:13px"><div style="width:150px"><b>${k}</b>${k==='username'||k==='password'?'<small class="req"> * required</small>':''}</div><input class="form-control form-control-sm" style="max-width:260px" ${k==='password'?'type="password"':''} id="fm${i}_${k}" value="${esc(o.form[k]??(k==='grant_type'?'password':''))}" placeholder="${k}"></div>`).join('')}`:''}
+  ${body?`<div class="d-flex justify-content-between align-items-center mt-2"><b style="font-size:13px">Request body <small class="req">required</small></b><select class="form-select form-select-sm" style="width:180px"><option>application/json</option></select></div><textarea id="bd${i}" class="mt-2">${esc(JSON.stringify(body,null,2))}</textarea>`:''}
+  <button class="exec mt-3" onclick="execOp(${i})">Execute</button><div id="rs${i}"></div></div>`)};
+window.execOp=i=>{const o=OPS[i],q={};document.querySelectorAll(`[id^="pp${i}_"]`).forEach(x=>{if(x.value.trim())q[x.id.slice(`pp${i}_`.length)]=x.value.trim()});
+  const path=(o.p.match(/\{(\w+)\}/g)||[]).map(x=>x.slice(1,-1)),R=document.getElementById('rs'+i);
+  const miss=path.filter(p=>!q[p]);if(miss.length){miss.forEach(p=>document.getElementById(`pp${i}_${p}`).style.borderColor='#f93e3e');return}
+  let b=null,curlBody='';
+  if(o.form){b={};['grant_type','username','password','scope','client_id','client_secret'].forEach(k=>b[k]=document.getElementById(`fm${i}_${k}`).value);curlBody=` \\\n  -H 'Content-Type: application/x-www-form-urlencoded' \\\n  -d 'grant_type=password&username=${encodeURIComponent(b.username)}&password=********&scope=&client_id=&client_secret='`}
+  else if(document.getElementById('bd'+i)){try{b=JSON.parse(document.getElementById('bd'+i).value)}catch(e){R.innerHTML='<div class="text-danger mt-2" style="font-size:13px">Request body: JSON форматы қате</div>';return}curlBody=` \\\n  -H 'Content-Type: application/json' \\\n  -d '${esc(JSON.stringify(b,null,2))}'`}
+  const [code,body]=o.fn(q,b||{});
+  const qs=Object.entries(q).filter(([k])=>!path.includes(k)),url=o.p.replace(/\{(\w+)\}/g,(m,k)=>encodeURIComponent(q[k]))+(qs.length?'?'+new URLSearchParams(qs):'');
+  const txt=JSON.stringify(body),reason={200:'OK',201:'Created',400:'Bad Request',401:'Unauthorized',403:'Forbidden',404:'Not Found',422:'Unprocessable Content'}[code];
+  R.innerHTML=`<h6 class="fw-bold mt-3" style="font-size:13px">Curl</h6><pre class="hdr">curl -X '${o.m.toUpperCase()}' \\\n  'http://127.0.0.1:8001${esc(url)}' \\\n  -H 'accept: application/json'${apiTok&&o.lock?` \\\n  -H 'Authorization: Bearer ${apiTok.jwt}'`:''}${curlBody}</pre>
+  <h6 class="fw-bold mt-3" style="font-size:13px">Request URL</h6><pre class="hdr">http://127.0.0.1:8001${esc(url)}</pre>
+  <h6 class="fw-bold mt-3" style="font-size:13px">Server response</h6><div class="d-flex border-bottom pb-1 mb-2" style="font-size:13px;font-weight:700"><div style="width:70px">Code</div><div>Details</div></div>
+  <div class="d-flex" style="font-size:13px"><div style="width:70px">${code}</div><div style="flex:1;min-width:0">${code>=400?`<div class="mb-1">Error: ${reason}</div>`:''}<b style="font-size:12px">Response body</b><pre class="json">${hl(body)}</pre><b style="font-size:12px">Response headers</b><pre class="hdr">content-length: ${new Blob([txt]).size}\ncontent-type: application/json\ndate: ${new Date().toUTCString()}\nserver: uvicorn${code===401?'\nwww-authenticate: Bearer':''}</pre></div></div>`;
+  if(o.p==='/api/auth/token')refreshLocks()};
+function refreshLocks(){document.querySelectorAll('.sw .op .lock').forEach(l=>l.outerHTML=lockSvg(!apiTok));const a=document.querySelector('.sw .authbtn');if(a)a.innerHTML=(apiTok?'Logout ':'Authorize ')+lockSvg(!apiTok)}
+window.authModal=()=>{const u=apiUser();
+  document.getElementById('authBody').innerHTML=`<h5 class="fw-bold" style="font-size:15px">OAuth2PasswordBearer (OAuth2, password)</h5><p class="mb-1">Token URL: <code>/api/auth/token</code></p><p>Flow: <code>password</code></p>
+  ${u?`<p style="font-size:13px">Authorized: <b>${esc(u.email)}</b> (${u.role})</p><div class="text-center"><button class="authbtn" onclick="logoutApi()">Logout</button> <button class="btn btn-outline-dark btn-sm ms-2" data-bs-dismiss="modal">Close</button></div>`
+  :`<label class="fw-bold">username:</label><input class="form-control form-control-sm mb-2" style="max-width:220px" id="au" value="student@unilib.kz"><label class="fw-bold">password:</label><input type="password" class="form-control form-control-sm mb-2" style="max-width:220px" id="ap"><label class="fw-bold">Client credentials location:</label><select class="form-select form-select-sm mb-2" style="max-width:180px"><option>Authorization header</option><option>Request body</option></select><label class="fw-bold">client_id:</label><input class="form-control form-control-sm mb-2" style="max-width:220px"><label class="fw-bold">client_secret:</label><input class="form-control form-control-sm mb-3" style="max-width:220px"><div id="aerr" class="text-danger mb-2"></div>
+  <div class="text-center"><button class="authbtn" onclick="loginApi()">Authorize</button> <button class="btn btn-outline-dark btn-sm ms-2" data-bs-dismiss="modal">Close</button></div>`}`;
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('authM')).show()};
+window.loginApi=()=>{const r=OPS[0].fn({},{username:document.getElementById('au').value,password:document.getElementById('ap').value});if(r[0]!==200){document.getElementById('aerr').textContent='Auth Error: '+r[1].detail;return}bootstrap.Modal.getInstance(document.getElementById('authM')).hide();refreshLocks()};
+window.logoutApi=()=>{apiTok=null;sessionStorage.removeItem('unilib-api-token');bootstrap.Modal.getInstance(document.getElementById('authM')).hide();refreshLocks()};
+
 /* ================== Маршрутизатор ================== */
 function route(){
   const h=location.hash.slice(1)||'/',[path,qs]=h.split('?'),q=new URLSearchParams(qs||''),parts=path.split('/').filter(Boolean);
@@ -536,9 +725,11 @@ function route(){
     case 'fund':html=parts[1]==='new'?P.bookForm(q,0):parts[1]==='edit'?P.bookForm(q,+parts[2]):parts[1]==='copies'?P.copies(q,+parts[2]):P.fund(q);break;
     case 'users':html=P.users(q);break;
     case 'stats':html=P.stats();break;
+    case 'api':html=P.api();break;
     default:html=wrap('<div class="panel">Бет табылмады.</div>');
   }
   renderNav();
+  const isApi=parts[0]==='api';document.querySelector('nav.ul-nav').style.display=isApi?'none':'';document.querySelector('footer.ul').parentElement.style.display=isApi?'none':'';
   if(html!==undefined&&html!=='')document.getElementById('app').innerHTML=html;
   const nc=document.querySelector('#nav.show');if(nc)bootstrap.Collapse.getOrCreateInstance(nc).hide();
   window.scrollTo(0,0);
