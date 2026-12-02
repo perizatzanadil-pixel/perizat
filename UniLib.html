@@ -174,21 +174,21 @@ function seed(){
   const order=['Мастер и Маргарита','Бақытсыз Жамал','Менің атым Қожа','Fluent Python'];
   order.forEach((t,i)=>{books.find(b=>b.title===t).added='2026-11-'+pad(10+i)});
   const U=[
-    ['Ғалым Әкімшіұлы','admin@unilib.kz','admin','—','','Admin2026'],
-    ['Гүлнар Есенова','librarian2@unilib.kz','librarian','—','','Libr2026'],
-    ['Сәуле Нұрғалиева','librarian@unilib.kz','librarian','—','','Libr2026'],
-    ['Айгерім Сапарова','student@unilib.kz','student','ИТ-21','20230001','Student2026'],
-    ['Нұрлан Әбілов','student2@unilib.kz','student','ИТ-21','20230002','Student2026'],
-    ['Дана Жұмабаева','student3@unilib.kz','student','ИТ-22','20230003','Student2026'],
-    ['Ерлан Тоқтаров','student4@unilib.kz','student','ИТ-22','20230004','Student2026'],
-    ['Мадина Қасымова','student5@unilib.kz','student','ЭК-21','20230005','Student2026'],
-    ['Арман Серіков','student6@unilib.kz','student','ИТ-23','20230006','Student2026'],
-    ['Әсел Бекова','student7@unilib.kz','student','ПМ-23','20230007','Student2026'],
-    ['Нұрсұлтан Омаров','student8@unilib.kz','student','ПМ-23','20230008','Student2026'],
-    ['Жанель Ахметова','student9@unilib.kz','student','ИТ-23','20230009','Student2026'],
-    ['Бауыржан Мұқанов','student10@unilib.kz','student','ИТ-23','20230010','Student2026'],
-    ['Томирис Әлиева','student11@unilib.kz','student','ФЛ-22','20230011','Student2026'],
-    ['Санжар Иманов','student12@unilib.kz','student','ФЛ-22','20230012','Student2026'],
+    ['Ғалым Әкімшіұлы','admin@unilib.kz','admin','—','','Admin2026!'],
+    ['Гүлнар Есенова','librarian2@unilib.kz','librarian','—','','Libr2026!'],
+    ['Сәуле Нұрғалиева','librarian@unilib.kz','librarian','—','','Libr2026!'],
+    ['Айгерім Сапарова','student@unilib.kz','student','ИТ-21','20230001','Stud2026!'],
+    ['Нұрлан Әбілов','student2@unilib.kz','student','ИТ-21','20230002','Stud2026!'],
+    ['Дана Жұмабаева','student3@unilib.kz','student','ИТ-22','20230003','Stud2026!'],
+    ['Ерлан Тоқтаров','student4@unilib.kz','student','ИТ-22','20230004','Stud2026!'],
+    ['Мадина Қасымова','student5@unilib.kz','student','ЭК-21','20230005','Stud2026!'],
+    ['Арман Серіков','student6@unilib.kz','student','ИТ-23','20230006','Stud2026!'],
+    ['Әсел Бекова','student7@unilib.kz','student','ПМ-23','20230007','Stud2026!'],
+    ['Нұрсұлтан Омаров','student8@unilib.kz','student','ПМ-23','20230008','Stud2026!'],
+    ['Жанель Ахметова','student9@unilib.kz','student','ИТ-23','20230009','Stud2026!'],
+    ['Бауыржан Мұқанов','student10@unilib.kz','student','ИТ-23','20230010','Stud2026!'],
+    ['Томирис Әлиева','student11@unilib.kz','student','ФЛ-22','20230011','Stud2026!'],
+    ['Санжар Иманов','student12@unilib.kz','student','ФЛ-22','20230012','Stud2026!'],
   ];
   const users=U.map((u,i)=>({id:i+1,name:u[0],email:u[1],role:u[2],group:u[3],ticket:u[4],pass:u[5],active:true,phone:''}));
   const uid=n=>users.find(u=>u.name===n).id, bid=t=>books.find(b=>b.title===t).id;
@@ -249,9 +249,9 @@ function seed(){
   return S;
 }
 let S;
-try{S=JSON.parse(localStorage.getItem('unilib-v1'))}catch(e){S=null}
+try{S=JSON.parse(localStorage.getItem('unilib-v2'))}catch(e){S=null}
 if(!S)S=seed();
-const save=()=>{try{localStorage.setItem('unilib-v1',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('unilib-v2',JSON.stringify(S))}catch(e){}};
 let me=null;try{me=JSON.parse(sessionStorage.getItem('unilib-user')||'null')}catch(e){}
 const user=()=>me&&S.users.find(u=>u.id===me&&u.active);
 const roleName={student:'Студент',librarian:'Кітапханашы',admin:'Әкімші'};
@@ -523,7 +523,7 @@ function route(){
   const h=location.hash.slice(1)||'/',[path,qs]=h.split('?'),q=new URLSearchParams(qs||''),parts=path.split('/').filter(Boolean);
   let html='';
   if(parts[0]==='logout'){me=null;sessionStorage.removeItem('unilib-user');location.hash='#/';return}
-  if(parts[0]==='reset'){localStorage.removeItem('unilib-v1');S=seed();save();location.hash='#/';return}
+  if(parts[0]==='reset'){localStorage.removeItem('unilib-v2');S=seed();save();location.hash='#/';return}
   switch(parts[0]){
     case undefined:html=P.home();break;
     case 'catalog':html=P.catalog(q);break;
