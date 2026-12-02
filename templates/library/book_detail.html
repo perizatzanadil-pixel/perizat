@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — UniLib{% endblock %}
+{% block content %}
+<nav class="small mb-3"><a href="{% url 'library:catalog' %}">Каталог</a> / {{ book.category }}</nav>
+<div class="row g-4">
+  <div class="col-md-4 col-lg-3"><img class="w-100 rounded-3 shadow-sm" src="{% url 'library:cover' book.pk %}" alt=""></div>
+  <div class="col-md-8 col-lg-9">
+    <div class="panel">
+      <h2 class="mb-1">{{ book.title }}</h2>
+      <div class="text-muted mb-3">{{ book.authors_line }}</div>
+      <div class="row small g-2 mb-3">
+        <div class="col-6 col-lg-3"><b>Санаты:</b> {{ book.category }}</div>
+        <div class="col-6 col-lg-3"><b>Жылы:</b> {{ book.year }}</div>
+        <div class="col-6 col-lg-3"><b>Тілі:</b> {{ book.get_language_display }}</div>
+        <div class="col-6 col-lg-3"><b>Беттер:</b> {{ book.pages|default:"—" }}</div>
+        <div class="col-6 col-lg-3"><b>Баспа:</b> {{ book.publisher|default:"—" }}</div>
+        <div class="col-6 col-lg-3"><b>ISBN:</b> {{ book.isbn|default:"—" }}</div>
+      </div>
+      <p>{{ book.description }}</p>
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        {% if book.available %}<span class="badge badge-avail fs-6">Бос дана: {{ book.available }} / {{ book.total }}</span>
+        {% else %}<span class="badge badge-none fs-6">Бос дана жоқ ({{ book.total }} дананың бәрі бос емес)</span>{% endif %}
+        {% if active %}
+          <span class="text-muted">Сізде бұл кітапқа №{{ active.pk }} брондау бар ({{ active.get_status_display }}).</span>
+        {% elif not user.is_authenticated %}
+          <a class="btn btn-primary" href="{% url 'accounts:login' %}?next={{ request.path }}">Брондау үшін кіріңіз</a>
+        {% elif user.role_code == 'student' %}
+          <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#reserveModal" {% if not book.available %}disabled{% endif %}>
+            <i class="bi bi-bookmark-plus"></i> Брондау</button>
+        {% endif %}
+      </div>
+    </div>
+    <div class="panel mt-3">
+      <h5 class="serif">Даналардың қолжетімділігі</h5>
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Инвентарлық нөмір</th><th>Сөре</th><th>Күйі</th></tr></thead>
+        {% for c in copies %}<tr><td>{{ c.inventory_number }}</td><td>{{ c.shelf|default:"—" }}</td>
+          <td class="copy-{{ c.status }}"><i class="bi bi-circle-fill small"></i> {{ c.get_status_display }}</td></tr>{% endfor %}
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="reserveModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" method="post" action="{% url 'library:reserve' book.pk %}">{% csrf_token %}
+      <div class="modal-header"><h5 class="modal-title serif">Кітапты брондау</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p class="mb-2"><b>{{ book.title }}</b><br><span class="text-muted small">{{ book.authors_line }}</span></p>
+        <label class="form-label">{{ form.pickup_date.label }}</label>
+        {{ form.pickup_date }}
+        <ul class="small text-muted mt-3 mb-0">
+          <li>Жүйе бос дананы сізге бекітеді, кітапханашы брондауды растайды.</li>
+          <li>Кітапты таңдалған күні алу керек, әйтпесе брондау жойылады.</li>
+          <li>Бір мезгілде ең көбі 3 белсенді брондау болады; беру мерзімі — 14 күн.</li>
+        </ul>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Болдырмау</button>
+        <button class="btn btn-primary">Брондауды растау</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}{% if open_modal %}<script>new bootstrap.Modal('#reserveModal').show();</script>{% endif %}{% endblock %}

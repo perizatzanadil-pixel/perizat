@@ -1,0 +1,58 @@
+{% load static %}<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}UniLib — университет кітапханасы{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/unilib.css' %}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-uni navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'library:home' %}"><i class="bi bi-book-half"></i> Uni<span>Lib</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'library:catalog' %}">Каталог</a></li>
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'library:my_reservations' %}">Менің брондауларым</a></li>
+          {% if user.is_librarian %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'library:librarian' %}">Кітапханашы</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'library:manage_books' %}">Кітап қоры</a></li>
+          {% endif %}
+          {% if user.is_library_admin %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'library:admin_users' %}">Пайдаланушылар</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'library:stats' %}">Статистика</a></li>
+          {% endif %}
+        {% endif %}
+      </ul>
+      <ul class="navbar-nav">
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'library:profile' %}"><i class="bi bi-bell"></i>
+            {% if unread_count %}<span class="badge text-bg-warning">{{ unread_count }}</span>{% endif %}
+            {{ user.first_name }} <small class="opacity-75">· {{ user.role }}</small></a></li>
+          <li class="nav-item"><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+            <button class="btn btn-link nav-link">Шығу</button></form></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Кіру</a></li>
+          <li class="nav-item"><a class="btn btn-gold btn-sm ms-lg-2 mt-1" href="{% url 'accounts:register' %}">Тіркелу</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+{% block hero %}{% endblock %}
+<main class="container my-4">
+  {% for m in messages %}
+    <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags }}{% endif %} alert-dismissible fade show">{{ m }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="container py-4 border-top">UniLib · университет кітапханасының кітап брондау жүйесі · курстық жоба</footer>
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

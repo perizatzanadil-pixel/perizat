@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6 col-lg-5">
+  <form method="post" class="panel" novalidate>{% csrf_token %}
+    <h3 class="text-center mb-1">Жүйеге кіру</h3>
+    <p class="text-center text-muted small mb-4">Университет кітапханасының оқырман кабинеті</p>
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    <label class="form-label">{{ form.username.label }}</label>{{ form.username }}
+    <label class="form-label mt-3">{{ form.password.label }}</label>{{ form.password }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary w-100 mt-4">Кіру</button>
+    <p class="text-center small mt-3 mb-0">Аккаунтыңыз жоқ па? <a href="{% url 'accounts:register' %}">Тіркелу</a></p>
+  </form>
+</div></div>
+{% endblock %}
