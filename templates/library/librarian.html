@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Кітапханашы панелі — UniLib{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="section-title m-0">Кітапханашы панелі</h3>
+  <a class="btn btn-outline-primary btn-sm" href="{% url 'library:manage_books' %}"><i class="bi bi-journal-plus"></i> Кітап қорын басқару</a>
+</div>
+<div class="panel mb-3">
+  <h5 class="serif">Растауды күтетін брондаулар <span class="badge text-bg-warning">{{ pending|length }}</span></h5>
+  <div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>№</th><th>Оқырман</th><th>Кітап / дана</th><th>Алу күні</th><th>Шешім</th></tr></thead>
+    {% for r in pending %}
+    <tr><td>{{ r.pk }}</td><td>{{ r.user.get_full_name }}<div class="small text-muted">{{ r.user.group_name }}</div></td>
+      <td>{{ r.book.title }}<div class="small text-muted">{{ r.copy.inventory_number }} · сөре {{ r.copy.shelf }}</div></td>
+      <td>{{ r.pickup_date|date:"d.m.Y" }}</td>
+      <td class="d-flex gap-2 flex-wrap">
+        <form method="post" action="{% url 'library:reservation_action' r.pk 'confirm' %}">{% csrf_token %}<button class="btn btn-sm btn-primary">Растау</button></form>
+        <form method="post" action="{% url 'library:reservation_action' r.pk 'reject' %}" class="d-flex gap-1">{% csrf_token %}
+          <input name="reason" class="form-control form-control-sm" placeholder="себебі" style="width:150px">
+          <button class="btn btn-sm btn-outline-danger">Қабылдамау</button></form></td></tr>
+    {% empty %}<tr><td colspan="5" class="text-muted">Жаңа брондау жоқ.</td></tr>{% endfor %}
+  </table></div>
+</div>
+<div class="panel mb-3">
+  <h5 class="serif">Расталған, беруге дайын</h5>
+  <div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>№</th><th>Оқырман</th><th>Кітап / дана</th><th>Алу күні</th><th></th></tr></thead>
+    {% for r in confirmed %}
+    <tr><td>{{ r.pk }}</td><td>{{ r.user.get_full_name }}</td><td>{{ r.book.title }}<div class="small text-muted">{{ r.copy.inventory_number }}</div></td>
+      <td {% if r.pickup_date == today %}class="fw-bold"{% endif %}>{{ r.pickup_date|date:"d.m.Y" }}</td>
+      <td><form method="post" action="{% url 'library:reservation_action' r.pk 'issue' %}">{% csrf_token %}<button class="btn btn-sm btn-gold">Кітапты беру</button></form></td></tr>
+    {% empty %}<tr><td colspan="5" class="text-muted">Жоқ.</td></tr>{% endfor %}
+  </table></div>
+</div>
+<div class="panel">
+  <h5 class="serif">Оқырмандағы кітаптар</h5>
+  <div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Оқырман</th><th>Кітап / дана</th><th>Берілді</th><th>Қайтару мерзімі</th><th></th></tr></thead>
+    {% for b in borrowings %}
+    <tr {% if b.is_overdue %}class="table-danger"{% endif %}><td>{{ b.user.get_full_name }}</td><td>{{ b.copy.book.title }}<div class="small text-muted">{{ b.copy.inventory_number }}</div></td>
+      <td>{{ b.issued_at|date:"d.m.Y" }}</td><td>{{ b.due_date|date:"d.m.Y" }}{% if b.is_overdue %} <span class="badge text-bg-danger">мерзімі өтті</span>{% endif %}</td>
+      <td><form method="post" action="{% url 'library:return_book' b.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-primary">Қайтарылды</button></form></td></tr>
+    {% empty %}<tr><td colspan="5" class="text-muted">Жоқ.</td></tr>{% endfor %}
+  </table></div>
+</div>
+{% endblock %}

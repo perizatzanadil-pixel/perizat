@@ -1,0 +1,16 @@
+<div class="col-6 col-md-4 col-lg-3">
+  <a href="{% url 'library:book' b.pk %}" class="text-decoration-none">
+    <div class="card book-card">
+      <img src="{% url 'library:cover' b.pk %}" alt="{{ b.title }}">
+      <div class="p-3">
+        <div class="title">{{ b.title }}</div>
+        <div class="small text-muted mt-1">{{ b.authors_line }}</div>
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <span class="small text-muted">{{ b.year }}</span>
+          {% if b.available %}<span class="badge badge-avail">{{ b.available }}/{{ b.total }} бос</span>
+          {% else %}<span class="badge badge-none">бос дана жоқ</span>{% endif %}
+        </div>
+      </div>
+    </div>
+  </a>
+</div>

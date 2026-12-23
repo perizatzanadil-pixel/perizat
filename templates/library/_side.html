@@ -1,0 +1,5 @@
+<div class="list-group side-menu mb-3">
+  <a class="list-group-item list-group-item-action {% if active_tab == 'profile' %}active{% endif %}" href="{% url 'library:profile' %}"><i class="bi bi-person"></i> Жеке кабинет</a>
+  <a class="list-group-item list-group-item-action {% if active_tab == 'res' %}active{% endif %}" href="{% url 'library:my_reservations' %}"><i class="bi bi-bookmark"></i> Менің брондауларым</a>
+  <a class="list-group-item list-group-item-action" href="{% url 'library:catalog' %}"><i class="bi bi-search"></i> Каталог</a>
+</div>

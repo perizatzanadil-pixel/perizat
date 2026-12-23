@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <aside class="col-lg-3">{% with active_tab='res' %}{% include "library/_side.html" %}{% endwith %}</aside>
+  <section class="col-lg-9">
+    <div class="panel mb-3">
+      <h5 class="serif">Белсенді брондаулар</h5>
+      <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>№</th><th>Кітап</th><th>Дана</th><th>Алу күні</th><th>Мәртебе</th><th></th></tr></thead>
+        {% for r in active %}
+        <tr><td>{{ r.pk }}</td><td><a href="{% url 'library:book' r.book_id %}">{{ r.book.title }}</a></td>
+          <td>{{ r.copy.inventory_number }}</td><td>{{ r.pickup_date|date:"d.m.Y" }}</td>
+          <td><span class="status status-{{ r.status }}">{{ r.get_status_display }}</span></td>
+          <td><form method="post" action="{% url 'library:cancel' r.pk %}">{% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger">Бас тарту</button></form></td></tr>
+        {% empty %}<tr><td colspan="6" class="text-muted">Белсенді брондау жоқ.</td></tr>{% endfor %}
+      </table></div>
+    </div>
+    <div class="panel mb-3">
+      <h5 class="serif">Қолымдағы кітаптар</h5>
+      <table class="table align-middle">
+        <thead><tr><th>Кітап</th><th>Дана</th><th>Берілді</th><th>Қайтару мерзімі</th></tr></thead>
+        {% for b in borrowings %}
+        <tr><td>{{ b.copy.book.title }}</td><td>{{ b.copy.inventory_number }}</td><td>{{ b.issued_at|date:"d.m.Y" }}</td>
+          <td {% if b.is_overdue %}class="text-danger fw-bold"{% endif %}>{{ b.due_date|date:"d.m.Y" }}{% if b.is_overdue %} (мерзімі өтті){% endif %}</td></tr>
+        {% empty %}<tr><td colspan="4" class="text-muted">Қолыңызда кітап жоқ.</td></tr>{% endfor %}
+      </table>
+    </div>
+    <div class="panel">
+      <h5 class="serif">Брондау тарихы</h5>
+      <div class="table-responsive"><table class="table table-sm align-middle">
+        <thead><tr><th>№</th><th>Кітап</th><th>Құрылған</th><th>Алу күні</th><th>Мәртебе</th><th>Түсініктеме</th></tr></thead>
+        {% for r in history %}
+        <tr><td>{{ r.pk }}</td><td>{{ r.book.title }}</td><td>{{ r.created_at|date:"d.m.Y" }}</td><td>{{ r.pickup_date|date:"d.m.Y" }}</td>
+          <td><span class="status status-{{ r.status }}">{{ r.get_status_display }}</span></td><td class="small">{{ r.reject_reason }}</td></tr>
+        {% empty %}<tr><td colspan="6" class="text-muted">Тарих бос.</td></tr>{% endfor %}
+      </table></div>
+    </div>
+  </section>
+</div>
+{% endblock %}

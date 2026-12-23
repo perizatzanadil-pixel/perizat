@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h3 class="section-title mb-3">Статистика және есептер</h3>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-2"><div class="kpi"><div class="v">{{ kpi.reservations }}</div><div class="l">барлық брондау</div></div></div>
+  <div class="col-6 col-md-2"><div class="kpi"><div class="v">{{ kpi.active }}</div><div class="l">белсенді</div></div></div>
+  <div class="col-6 col-md-2"><div class="kpi"><div class="v">{{ kpi.conversion }}%</div><div class="l">берумен аяқталды</div></div></div>
+  <div class="col-6 col-md-2"><div class="kpi"><div class="v">{{ kpi.utilization }}%</div><div class="l">қор жүктемесі</div></div></div>
+  <div class="col-6 col-md-2"><div class="kpi"><div class="v">{{ kpi.overdue }}</div><div class="l">мерзімі өткен</div></div></div>
+  <div class="col-6 col-md-2"><div class="kpi"><div class="v">{{ kpi.users }}</div><div class="l">белсенді аккаунт</div></div></div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-7"><div class="panel h-100"><h6 class="serif">Айлар бойынша брондаулар</h6><canvas id="monthly" height="150"></canvas></div></div>
+  <div class="col-lg-5"><div class="panel h-100"><h6 class="serif">Мәртебелер бойынша бөлініс</h6><canvas id="status" height="150"></canvas></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="panel h-100"><h6 class="serif">Ең көп брондалған кітаптар</h6>
+    <table class="table table-sm"><thead><tr><th>Кітап</th><th class="text-end">Брондау</th></tr></thead>
+      {% for b in top_books %}<tr><td>{{ b.title }}</td><td class="text-end">{{ b.n }}</td></tr>{% endfor %}</table></div></div>
+  <div class="col-lg-6"><div class="panel h-100"><h6 class="serif">Есеп қалыптастыру (CSV)</h6>
+    <form method="get" action="{% url 'library:report_csv' %}" class="row g-2">
+      <div class="col-6"><label class="form-label small">{{ form.date_from.label }}</label>{{ form.date_from }}</div>
+      <div class="col-6"><label class="form-label small">{{ form.date_to.label }}</label>{{ form.date_to }}</div>
+      <div class="col-12"><button class="btn btn-gold"><i class="bi bi-download"></i> Брондаулар есебін жүктеу</button></div>
+    </form>
+    <p class="small text-muted mt-3 mb-0">Есепте кезеңдегі әр брондаудың оқырманы, тобы, кітабы, данасы, мәртебесі және өңдеген қызметкер көрсетіледі. Файл Excel-де ашылады.</p>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>
+<script>
+const d = {{ chart_json|safe }};
+new Chart(document.getElementById('monthly'), {type: 'bar', data: {labels: d.months,
+  datasets: [{label: 'Брондау саны', data: d.monthly, backgroundColor: '#1d3f6e'}]},
+  options: {plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}});
+new Chart(document.getElementById('status'), {type: 'doughnut', data: {labels: d.status_labels,
+  datasets: [{data: d.status_values, backgroundColor: ['#c9a227','#1d3f6e','#9b2c21','#9aa5b1','#2e7d4f','#d98b7d']}]},
+  options: {plugins: {legend: {position: 'right'}}}});
+</script>
+{% endblock %}

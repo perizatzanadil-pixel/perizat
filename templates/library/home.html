@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero py-5 mb-4">
+  <div class="container">
+    <h1 class="display-6 fw-bold">Университет кітапханасының электрондық каталогы</h1>
+    <p class="lead mb-4">Кітапты тауып, бос данасын тексеріп, ыңғайлы күнге брондаңыз — абонементте кезек күтпейсіз.</p>
+    <form class="search d-flex gap-2" action="{% url 'library:catalog' %}">
+      <input class="form-control form-control-lg" name="q" placeholder="Кітап атауы, автор немесе ISBN">
+      <button class="btn btn-gold btn-lg px-4"><i class="bi bi-search"></i></button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="stat-card"><div class="num">{{ stats.books }}</div><div class="text-muted small">басылым атауы</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div class="num">{{ stats.copies }}</div><div class="text-muted small">қордағы дана</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div class="num">{{ stats.available }}</div><div class="text-muted small">қазір сөреде</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div class="num">{{ stats.readers }}</div><div class="text-muted small">тіркелген оқырман</div></div></div>
+</div>
+<h4 class="section-title mb-3">Санаттар</h4>
+<div class="d-flex flex-wrap gap-2 mb-4">
+  {% for c in categories %}<a class="btn btn-outline-primary btn-sm" href="{% url 'library:catalog' %}?category={{ c.pk }}">{{ c.name }} <span class="badge text-bg-light">{{ c.n }}</span></a>{% endfor %}
+</div>
+<h4 class="section-title mb-3">Жаңа түсімдер</h4>
+<div class="row g-3">{% for b in newest %}{% include "library/_book_card.html" %}{% endfor %}</div>
+{% endblock %}

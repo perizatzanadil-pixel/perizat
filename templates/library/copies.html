@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="small mb-2"><a href="{% url 'library:manage_books' %}">Кітап қоры</a> / даналар</nav>
+<h3 class="section-title mb-3">{{ book.title }}</h3>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <form class="panel" method="post">{% csrf_token %}
+      <h5 class="serif">Даналар қосу</h5>
+      <label class="form-label small">{{ form.count.label }}</label>{{ form.count }}
+      {% for e in form.count.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      <label class="form-label small mt-2">{{ form.shelf.label }}</label>{{ form.shelf }}
+      <div class="small text-muted mt-2">Инвентарлық нөмір автоматты беріледі: INV-{{ book.pk|stringformat:"04d" }}-NNN</div>
+      <button class="btn btn-primary mt-3 w-100">Қосу</button>
+    </form>
+  </div>
+  <div class="col-lg-8"><div class="panel">
+    <table class="table align-middle">
+      <thead><tr><th>Инвентарлық нөмір</th><th>Сөре</th><th>Күйі</th><th>Күйді өзгерту</th></tr></thead>
+      {% for c in copies %}
+      <tr><td>{{ c.inventory_number }}</td><td>{{ c.shelf|default:"—" }}</td><td class="copy-{{ c.status }}">{{ c.get_status_display }}</td>
+        <td>{% if c.status == 'reserved' or c.status == 'borrowed' %}<span class="small text-muted">айналымда</span>{% else %}
+          <form method="post" action="{% url 'library:copy_status' c.pk %}" class="d-flex gap-1">{% csrf_token %}
+            <select name="status" class="form-select form-select-sm" style="width:130px">
+              <option value="available" {% if c.status == 'available' %}selected{% endif %}>сөреде</option>
+              <option value="repair" {% if c.status == 'repair' %}selected{% endif %}>жөндеуде</option>
+              <option value="lost" {% if c.status == 'lost' %}selected{% endif %}>жоғалған</option></select>
+            <button class="btn btn-sm btn-outline-primary">OK</button></form>{% endif %}</td></tr>
+      {% empty %}<tr><td colspan="4" class="text-muted">Дана жоқ.</td></tr>{% endfor %}
+    </table>
+  </div></div>
+</div>
+{% endblock %}

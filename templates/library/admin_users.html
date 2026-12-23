@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load unilib %}
+{% block content %}
+<h3 class="section-title mb-3">Пайдаланушыларды басқару</h3>
+<div class="panel">
+  <form class="row g-2 mb-3">
+    <div class="col-md-6"><input class="form-control" name="q" value="{{ q }}" placeholder="Аты-жөні, email немесе оқу билеті"></div>
+    <div class="col-md-4"><select class="form-select" name="role"><option value="">Барлық рөлдер</option>
+      {% for r in roles %}<option value="{{ r.code }}" {% if role == r.code %}selected{% endif %}>{{ r.name }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Іздеу</button></div>
+  </form>
+  <div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Аты-жөні</th><th>Email</th><th>Тобы</th><th>Рөлі және күйі</th></tr></thead>
+    {% for u in page %}{% with f=forms|get_item:u.pk %}
+    <tr {% if not u.is_active %}class="table-secondary"{% endif %}><td>{{ u.get_full_name }}</td><td class="small">{{ u.email }}</td><td>{{ u.group_name|default:"—" }}</td>
+      <td><form method="post" action="{% url 'library:admin_user_update' u.pk %}" class="d-flex gap-2 align-items-center">{% csrf_token %}
+        {{ f.role }}<div class="form-check form-switch m-0">{{ f.is_active }}</div>
+        <button class="btn btn-sm btn-outline-primary">Сақтау</button></form></td></tr>
+    {% endwith %}{% endfor %}
+  </table></div>
+</div>
+{% endblock %}
